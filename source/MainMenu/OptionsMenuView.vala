@@ -294,6 +294,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
     private ScrollBarControl back_red = new ScrollBarControl(false);
     private ScrollBarControl back_green = new ScrollBarControl(false);
     private ScrollBarControl back_blue = new ScrollBarControl(false);
+    private OptionItemControl numerals;
 
     private ImageControl table_texture_image;
     private string table_texture_path = "";
@@ -338,7 +339,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
         back_label.font_size = 30;
         back_label.outer_anchor = Vec2(0.5f, 1);
         back_label.inner_anchor = Vec2(0.5f, 0);
-        back_label.position = Vec2(0, -(top_offset + padding + height * 4));
+        back_label.position = Vec2(0, -(top_offset + padding + height * 3));
 
         LabelControl texture_label = new LabelControl();
         add_child(texture_label);
@@ -349,20 +350,28 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
         texture_label.position = Vec2(0, -(top_offset + padding + height * 8));
 
         set_bar_properties(fore_red, -(top_offset + padding + height * 0), true);
-        set_bar_properties(fore_green, -(top_offset + padding + height * 1), true);
-        set_bar_properties(fore_blue, -(top_offset + padding + height * 2), true);
+        set_bar_properties(fore_green, -(top_offset + padding + height * 0.8f), true);
+        set_bar_properties(fore_blue, -(top_offset + padding + height * 1.6f), true);
 
         fore_red.current_value = (int)(options.tile_fore_color.r * 100);
         fore_green.current_value = (int)(options.tile_fore_color.g * 100);
         fore_blue.current_value = (int)(options.tile_fore_color.b * 100);
 
-        set_bar_properties(back_red, -(top_offset + padding + height * 4), false);
-        set_bar_properties(back_green, -(top_offset + padding + height * 5), false);
-        set_bar_properties(back_blue, -(top_offset + padding + height * 6), false);
+        set_bar_properties(back_red, -(top_offset + padding + height * 3), false);
+        set_bar_properties(back_green, -(top_offset + padding + height * 3.8f), false);
+        set_bar_properties(back_blue, -(top_offset + padding + height * 4.6f), false);
 
         back_red.current_value = (int)(options.tile_back_color.r * 100);
         back_green.current_value = (int)(options.tile_back_color.g * 100);
         back_blue.current_value = (int)(options.tile_back_color.b * 100);
+
+        //////////////////
+
+		numerals = new OptionItemControl(true, "Numerals", { "Off", "On" }, (int)options.tile_numerals);
+		add_child(numerals);
+        numerals.outer_anchor = Vec2(0.5f, 1);
+        numerals.inner_anchor = Vec2(0.5f, 0);
+		numerals.position = Vec2(0, -(top_offset + padding + height * 7.5f));
 
         //////////////////
 
@@ -416,7 +425,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
 
     private void set_bar_properties(ScrollBarControl bar, float height, bool fore)
     {
-        Size2 size = Size2(400, 40);
+        Size2 size = Size2(400, 30);
 
         add_child(bar);
         bar.maximum = 100;
@@ -474,6 +483,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
         options.tile_fore_color = tile.front_color;
         options.tile_back_color = tile.back_color;
         options.tile_textures = tile.texture_type;
+		options.tile_numerals = (OnOffEnum)numerals.index;
         options.table_texture_path = table_texture_path;
     }
 
