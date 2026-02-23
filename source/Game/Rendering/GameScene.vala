@@ -72,6 +72,7 @@ class GameScene : WorldObject
         {
             tile.model_quality = options.model_quality;
             tile.texture_type = options.tile_textures;
+			tile.numerals = options.tile_numerals;
             tile.front_color = options.tile_fore_color;
             tile.back_color = options.tile_back_color;
             tile.reload();

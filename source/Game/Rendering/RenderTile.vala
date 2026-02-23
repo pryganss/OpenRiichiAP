@@ -65,7 +65,16 @@ public class RenderTile : WorldObjectTransformable
     {
         string tex = tile_texture_enum_to_string(texture_type);
         tex = tex[0].toupper().to_string() + tex.substring(1);
-        string name = "Tiles/" + tex + "/" + TILE_TYPE_TO_STRING(tile_type.tile_type);
+		string name;
+
+		if ((bool)numerals)
+		{
+			name = "Tiles/" + tex + "_Numeral/" + TILE_TYPE_TO_STRING(tile_type.tile_type);
+		}
+		else
+		{
+			name = "Tiles/" + tex + "/" + TILE_TYPE_TO_STRING(tile_type.tile_type);
+		}
 
         if (tile_type.dora)
         {
@@ -147,6 +156,7 @@ public class RenderTile : WorldObjectTransformable
     public Tile tile_type { get; set; }
     public QualityEnum model_quality { get; set; }
     public TileTextureEnum texture_type { get; set; }
+    public OnOffEnum numerals { get; set; }
 
     public new float scale
     {

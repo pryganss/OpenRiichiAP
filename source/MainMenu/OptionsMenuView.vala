@@ -320,6 +320,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
         tile = new TileMenuView();
         add_child(tile);
         tile.texture_type = options.tile_textures;
+		tile.numerals = options.tile_numerals;
         tile.inner_anchor = Vec2(1, 0.5f);
         tile.outer_anchor = Vec2(1, 0.5f);
 
@@ -372,6 +373,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
         numerals.outer_anchor = Vec2(0.5f, 1);
         numerals.inner_anchor = Vec2(0.5f, 0);
 		numerals.position = Vec2(0, -(top_offset + padding + height * 7.5f));
+		numerals.updated.connect(numerals_updated);
 
         //////////////////
 
@@ -440,6 +442,11 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
         else
             bar.value_changed.connect(back_color_changed);
     }
+
+	private void numerals_updated()
+	{
+		tile.numerals = (OnOffEnum)numerals.index;
+	}
 
     private void regular_clicked()
     {
@@ -536,6 +543,16 @@ private class TileMenuView : View3D
         set
         {
             tile.texture_type = value;
+            tile.reload();
+        }
+    }
+
+    public OnOffEnum numerals
+    {
+        get { return tile.numerals; }
+        set
+        {
+            tile.numerals = value;
             tile.reload();
         }
     }

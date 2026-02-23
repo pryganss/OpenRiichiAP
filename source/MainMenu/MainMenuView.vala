@@ -84,7 +84,7 @@ class MainMenuControlView : View2D
     public MainMenuControlView()
     {
         Options options = new Options.from_disk();
-        background_view = new MainMenuBackgroundView(options.tile_textures, options.tile_fore_color, options.tile_back_color);
+        background_view = new MainMenuBackgroundView(options.tile_textures, options.tile_fore_color, options.tile_back_color, options.tile_numerals);
     }
 
     private GameController menu_game_start(GameStartInfo info, ServerSettings settings, IGameConnection connection, int player_index)

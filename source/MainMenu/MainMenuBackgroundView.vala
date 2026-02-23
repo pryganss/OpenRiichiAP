@@ -7,13 +7,15 @@ class MainMenuBackgroundView : View2D
     private TileTextureEnum texture_type;
     private Color tile_front_color;
     private Color tile_back_color;
+	private OnOffEnum numerals;
 
-    public MainMenuBackgroundView(TileTextureEnum texture_type, Color tile_front_color, Color tile_back_color)
+    public MainMenuBackgroundView(TileTextureEnum texture_type, Color tile_front_color, Color tile_back_color, OnOffEnum numerals)
     {
         tile_view = new TileMenuView();
         this.texture_type = texture_type;
         this.tile_front_color = tile_front_color;
         this.tile_back_color = tile_back_color;
+		this.numerals = numerals;
     }
 
     public override void added()
@@ -22,6 +24,7 @@ class MainMenuBackgroundView : View2D
 
         add_child(tile_view);
         tile_view.texture_type = texture_type;
+		tile_view.numerals = numerals;
         tile_view.front_color = tile_front_color;
         tile_view.back_color = tile_back_color;
         tile_view.inner_anchor = Vec2(0, 0.5f);
