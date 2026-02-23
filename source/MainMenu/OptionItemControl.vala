@@ -11,6 +11,8 @@ public class OptionItemControl : View2D
     private GameMenuButton next_button;
     private GameMenuButton prev_button;
 
+	public signal void updated(OptionItemControl control, int new_index);
+
     public OptionItemControl(bool can_control, string name, string[] options, int index)
     {
         base();
@@ -73,12 +75,14 @@ public class OptionItemControl : View2D
     {
         index++;
         set_options();
+		updated(this, index);
     }
 
     private void prev()
     {
         index--;
         set_options();
+		updated(this, index);
     }
 
     private void set_options()
